@@ -7,7 +7,7 @@ import { buildMetaTags } from '@/application/utils/seo';
 import { DEFAULT_LOCALE, isAppLocale, localePath } from '@/application/i18n/locales';
 import { getFixedT } from '@/application/i18n/i18n-instance';
 import { useLocalePath } from '@/application/i18n/use-locale';
-import { fetchKecamatan, fetchLayanan, type Layanan } from '@/domain/layanan';
+import { fetchKecamatan, fetchLayanan, fetchLayananCategories, type Layanan } from '@/domain/layanan';
 
 const REGION_KEY = 'layanan_region_id';
 
@@ -24,12 +24,13 @@ export function meta({ params }: Route.MetaArgs) {
 
 export async function loader({ request }: Route.LoaderArgs) {
   const region = new URL(request.url).searchParams.get('region') ?? undefined;
-  const [items, regions] = await Promise.all([
+  const [items, regions, categories] = await Promise.all([
     fetchLayanan(region, request.signal),
     fetchKecamatan(request.signal).catch(() => []),
+    fetchLayananCategories(request.signal),
   ]);
   if (!items) throw new Response('Gagal memuat layanan', { status: 503 });
-  return { items, regions, region: region ?? null };
+  return { items, regions, categories, region: region ?? null };
 }
 
 function day(iso: string): string {
@@ -89,7 +90,7 @@ function GroupList({ title, items }: { title: string; items: Layanan[] }) {
 }
 
 export default function LayananListPage() {
-  const { items, regions, region } = useLoaderData<typeof loader>();
+  const { items, regions, categories, region } = useLoaderData<typeof loader>();
   const { t } = useTranslation();
   const lp = useLocalePath();
   const [, setParams] = useSearchParams();
@@ -110,6 +111,16 @@ export default function LayananListPage() {
     () => (current ? items.filter((item) => item.regionId === current || item.regionSlug === current) : items),
     [items, current],
   );
+  // Grup dari master (urut sort_order). Grup kosong disembunyikan; slug tak dikenal masuk "Kategori lain".
+  const groups = useMemo(() => {
+    const knownIds = new Set(categories.map((c) => c.id));
+    const built = categories
+      .map((c) => ({ key: c.id, title: c.name, items: shown.filter((i) => i.category === c.id) }))
+      .filter((g) => g.items.length > 0);
+    const unknown = shown.filter((i) => !knownIds.has(i.category));
+    if (unknown.length > 0) built.push({ key: 'other', title: t('layanan_categoryOther'), items: unknown });
+    return built;
+  }, [categories, shown, t]);
 
   return (
     <Container size="sm" py="xl">
@@ -135,8 +146,9 @@ export default function LayananListPage() {
           </Stack>
         ) : (
           <>
-            <GroupList title={t('layanan_ambulance')} items={shown.filter((i) => i.category === 'ambulance')} />
-            <GroupList title={t('layanan_fire')} items={shown.filter((i) => i.category === 'fire')} />
+            {groups.map((g) => (
+              <GroupList key={g.key} title={g.title} items={g.items} />
+            ))}
         <Anchor component={Link} to={lp(`/layanan/kontribusi${current ? `?region=${current}` : ''}`)}>
           {t('layanan_propose')}
         </Anchor>

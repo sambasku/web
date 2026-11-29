@@ -532,6 +532,7 @@
   "layanan_logoUrl": "Tautan logo",
   "layanan_note": "Catatan",
   "layanan_category": "Kategori",
+  "layanan_categoryOther": "Kategori lain",
   "layanan_formInvalid": "Nama, minimal satu nomor, dan kecamatan wajib diisi",
   "layanan_submit": "Kirim usulan",
   "layanan_sent": "Usulan terkirim. Nomor baru tayang setelah diperiksa.",

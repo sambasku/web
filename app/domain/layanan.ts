@@ -1,7 +1,26 @@
 import { apiClient, AppError } from '@/infrastructure/api/api-client';
 import { authHeaders } from '@/infrastructure/auth/access-token';
 
-export type LayananCategory = 'ambulance' | 'fire';
+/** Slug dari master kategori layanan (API `/layanan-categories`). */
+export type LayananCategory = string;
+
+export interface LayananCategoryOption {
+  id: string;
+  name: string;
+  shortLabel: string;
+  icon: string;
+  status: 'published' | 'archived';
+  sortOrder: number;
+}
+
+interface LayananCategoryWire {
+  id: string;
+  name: string;
+  short_label: string;
+  icon: string;
+  status: 'published' | 'archived';
+  sort_order: number;
+}
 
 export interface LayananPhone {
   phone: string;
@@ -103,6 +122,22 @@ export async function fetchLayananBySlug(slug: string, signal?: AbortSignal): Pr
   } catch (error) {
     if (error instanceof AppError && error.statusCode === 404) return null;
     throw error;
+  }
+}
+
+export async function fetchLayananCategories(signal?: AbortSignal): Promise<LayananCategoryOption[]> {
+  try {
+    const res = await apiClient<{ items: LayananCategoryWire[] }>('/layanan-categories', { signal });
+    return (res.data.items ?? []).map((c) => ({
+      id: c.id,
+      name: c.name,
+      shortLabel: c.short_label,
+      icon: c.icon,
+      status: c.status,
+      sortOrder: c.sort_order,
+    }));
+  } catch {
+    return [];
   }
 }
 
