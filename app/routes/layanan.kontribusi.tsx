@@ -6,7 +6,7 @@ import type { Route } from './+types/layanan.kontribusi';
 import { buildMetaTags } from '@/application/utils/seo';
 import { DEFAULT_LOCALE, isAppLocale, localePath } from '@/application/i18n/locales';
 import { getFixedT } from '@/application/i18n/i18n-instance';
-import { fetchKecamatan, fetchLayananBySlug, submitLayanan, type LayananCategory } from '@/domain/layanan';
+import { fetchKecamatan, fetchLayananBySlug, fetchLayananCategories, submitLayanan } from '@/domain/layanan';
 import { readAccessToken } from '@/infrastructure/auth/access-token';
 import { AppError } from '@/infrastructure/api/api-client';
 
@@ -27,19 +27,22 @@ export function meta({ params }: Route.MetaArgs) {
 export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
   const edit = url.searchParams.get('edit');
-  const [regions, current] = await Promise.all([
+  const [regions, current, categories] = await Promise.all([
     fetchKecamatan(request.signal).catch(() => []),
     edit ? fetchLayananBySlug(edit, request.signal) : Promise.resolve(null),
+    fetchLayananCategories(request.signal),
   ]);
-  return { regions, current };
+  return { regions, current, categories };
 }
 
 export default function LayananKontribusiPage() {
-  const { regions, current } = useLoaderData<typeof loader>();
+  const { regions, current, categories } = useLoaderData<typeof loader>();
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const [authed, setAuthed] = useState(false);
-  const [category, setCategory] = useState<LayananCategory>(current?.category ?? 'ambulance');
+  // Kategori arsip hanya tampil bila sudah dipakai layanan yang sedang diedit.
+  const categoryOptions = categories.filter((c) => c.status === 'published' || c.id === current?.category);
+  const [category, setCategory] = useState<string>(current?.category ?? categoryOptions[0]?.id ?? '');
   const [regionId, setRegionId] = useState(current?.regionId ?? params.get('region') ?? regions[0]?.id ?? '');
   const [name, setName] = useState(current?.name ?? '');
   const [logoUrl, setLogoUrl] = useState(current?.logoUrl ?? '');
@@ -110,12 +113,9 @@ export default function LayananKontribusiPage() {
         {authed ? null : <Text>{t('layanan_loginGate')}</Text>}
         <Select
           label={t('layanan_category')}
-          data={[
-            { value: 'ambulance', label: t('layanan_ambulance') },
-            { value: 'fire', label: t('layanan_fire') },
-          ]}
+          data={categoryOptions.map((c) => ({ value: c.id, label: c.name }))}
           value={category}
-          onChange={(value) => setCategory((value as LayananCategory) ?? 'ambulance')}
+          onChange={(value) => setCategory(value ?? '')}
         />
         <Select
           label={t('layanan_pickRegion')}
