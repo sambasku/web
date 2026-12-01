@@ -26,3 +26,29 @@ export function sambaskuAppDeepLink(appPath: string): string {
   const path = appPath.startsWith('/') ? appPath : `/${appPath}`;
   return `sambasku://app${path}`;
 }
+
+export type PublicWebDeepEntity =
+  | 'words'
+  | 'wisata'
+  | 'kuliner'
+  | 'usaha'
+  | 'acara'
+  | 'users';
+
+/** Segment URL web → path rute app (selaras `public_web_link.dart`). */
+export function sambaskuAppPathForPublicEntity(
+  entity: PublicWebDeepEntity,
+  slug: string,
+): string {
+  const id = encodeURIComponent(slug);
+  switch (entity) {
+    case 'wisata':
+      return `/explore/place/${id}?entry=link`;
+    case 'kuliner':
+      return `/explore/cuisine/${id}`;
+    case 'words':
+      return `/words/${id}`;
+    default:
+      return `/${entity}/${id}`;
+  }
+}

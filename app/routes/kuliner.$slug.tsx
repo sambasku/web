@@ -18,6 +18,7 @@ import {
 import { ArrowLeft, ChefHat, UtensilsCrossed } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Route } from './+types/kuliner.$slug';
+import { OpenInAppBar } from '@/presentation/components/open-in-app-bar';
 import {
   fetchCuisineBySlug,
   cuisineCover,
@@ -158,6 +159,7 @@ export default function KulinerDetailPage() {
   return (
     <Container size="lg" py="xl">
       <Stack gap="lg">
+        <OpenInAppBar entity="kuliner" slug={c.slug} />
         <Group gap={6} wrap="wrap">
           <Anchor component={Link} to={lp('/')} size="xs" c="dimmed">
             {t('word_homeCrumb')}
