@@ -241,9 +241,7 @@ export default function WordDetailPage() {
         {/* Entry point pencarian: user bisa pindah kata tanpa balik ke home/daftar. */}
         <SearchBar />
 
-        <OpenInAppBar
-          appPath={`/words/${encodeURIComponent(word.lemma)}`}
-        />
+        <OpenInAppBar entity="words" slug={word.lemma} />
 
         {/* Main Word Header */}
         <Stack gap="sm">

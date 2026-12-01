@@ -135,9 +135,7 @@ export default function PublicProfilePage() {
           </Group>
         </Card>
 
-        <OpenInAppBar
-          appPath={`/users/${encodeURIComponent(username)}`}
-        />
+        <OpenInAppBar entity="users" slug={username} />
         <Text size="xs" c="dimmed">
           Tautan web: {httpsLink}
         </Text>

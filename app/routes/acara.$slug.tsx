@@ -45,6 +45,7 @@ import {
 import { safeExternalUrl } from '@/presentation/utils/safe-external-url';
 import { displayImageUrl } from '@/presentation/utils/display-image-url';
 import { EventStatusBadge } from '@/presentation/events/event-card';
+import { OpenInAppBar } from '@/presentation/components/open-in-app-bar';
 import { EventGoingSection } from '@/presentation/events/event-going-section';
 
 export function meta({ params, loaderData }: Route.MetaArgs) {
@@ -213,6 +214,7 @@ export default function EventDetailPage() {
       ) : null}
 
       <Stack gap={0} px="md">
+        <OpenInAppBar entity="acara" slug={event.slug} />
         <Group gap={6} wrap="wrap" pt={12}>
           <Anchor component={Link} to={lp('/')} size="xs" c="dimmed">
             {t('word_homeCrumb')}

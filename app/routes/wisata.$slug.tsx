@@ -48,6 +48,7 @@ import {
   useImageLightbox,
   type ImageLightboxItem,
 } from '@/presentation/components/image-lightbox';
+import { OpenInAppBar } from '@/presentation/components/open-in-app-bar';
 import { safeExternalUrl } from '@/presentation/utils/safe-external-url';
 import { displayImageUrl } from '@/presentation/utils/display-image-url';
 import { EventMiniList } from '@/presentation/events/event-card';
@@ -273,6 +274,9 @@ export default function PlaceSharePage() {
       )}
 
       <Stack gap={0} px="md">
+        <Box py="sm">
+          <OpenInAppBar entity="wisata" slug={place.slug} />
+        </Box>
         {credit ? (
           <Box pt={6}>
             <CreditLine

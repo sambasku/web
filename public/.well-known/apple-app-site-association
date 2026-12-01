@@ -3,7 +3,7 @@
     "apps": [],
     "details": [
       {
-        "appID": "RM7CJ5K9SU.com.iamutaki.sambasku",
+        "appID": "WXD9A97KKA.com.iamutaki.sambasku",
         "paths": [
           "/words/*",
           "/id/words/*",
@@ -13,7 +13,20 @@
           "/hapus-akun",
           "/hapus-akun/*",
           "/users/*",
+          "/id/users/*",
+          "/id-SBS/users/*",
           "/wisata/*",
+          "/id/wisata/*",
+          "/id-SBS/wisata/*",
+          "/kuliner/*",
+          "/id/kuliner/*",
+          "/id-SBS/kuliner/*",
+          "/usaha/*",
+          "/id/usaha/*",
+          "/id-SBS/usaha/*",
+          "/acara/*",
+          "/id/acara/*",
+          "/id-SBS/acara/*",
           "/oauth/github",
           "/oauth/github/*"
         ]

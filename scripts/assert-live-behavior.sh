@@ -119,6 +119,29 @@ assert_cache_fill() {
   fail "$path: x-cache '$c1' lalu '$c2' (colo $colo1/$colo2, status $s1/$s2), diharapkan miss lalu hit ($reason)"
 }
 
+# Sitemap punya jendela segar 24 jam dan dipanggil crawler terus. Pasca-deploy
+# entry bisa sudah hangat sebelum skrip sampai ke blok sitemap (R-01). Cache
+# tetap dianggap sehat bila pasangan pada koneksi yang sama miss→hit ATAU
+# hit→hit (status 200).
+assert_cache_fill_or_warm() {
+  local path="$1" reason="$2"
+  local s1 c1 colo1 s2 c2 colo2
+  read -r s1 c1 colo1 s2 c2 colo2 <<<"$(same_colo_pair "$path")"
+  if [ "$c1" = "miss" ] && [ "$c2" = "hit" ]; then
+    echo "ok   $path -> x-cache: miss"
+    echo "ok   $path -> x-cache: hit"
+    return
+  fi
+  if { [ "$c1" = "hit" ] || [ "$c1" = "swr" ]; } &&
+    { [ "$c2" = "hit" ] || [ "$c2" = "swr" ]; } &&
+    [ "$s1" = "200" ] && [ "$s2" = "200" ]; then
+    echo "ok   $path -> x-cache: $c1 (sudah hangat)"
+    echo "ok   $path -> x-cache: $c2"
+    return
+  fi
+  fail "$path: x-cache '$c1' lalu '$c2' (colo $colo1/$colo2, status $s1/$s2), diharapkan miss→hit atau hit→hit ($reason)"
+}
+
 # BH-04: varian path harus berbagi entry yang sudah di-warm. Miss di colo
 # dingin merender 200 (bukan 404 beracun); request berikutnya pada koneksi
 # yang sama wajib hit. Terima hit langsung ATAU miss-lalu-hit, status 200.
@@ -179,6 +202,12 @@ wait_until_fix_live
 check_sitemap() { [ "$PROFILE" = "prod" ]; }
 check_word_page() { [ "$PROFILE" = "prod" ]; }
 
+# Sitemap dipanggil crawler sejak deploy; cek cache sedini mungkin sebelum
+# assertion lain memakan waktu (R-01).
+if check_sitemap; then
+  assert_cache_fill_or_warm "/sitemap.xml" "cache sitemap index tidak berfungsi"
+fi
+
 # --- BH-08: path redirect tidak boleh melakukan lookup cache ------------------
 # `/` tanpa prefix locale adalah 301 ke `/{locale}`. Dulu ditandai cacheable,
 # jadi tiap request melakukan lookup dijamin kosong lalu render SSR penuh.
@@ -219,9 +248,6 @@ assert_cache_fill "/id/words/$MISSING" "negative cache 404 kata tidak berfungsi 
 
 # --- sitemap: index 200 + cache; lokasi lama 301 bypass -----------------------
 if check_sitemap; then
-  # Isi kanonik: satu urlset. Request pertama mengisi; kedua wajib hit.
-  # Jangan GET status dulu - itu menghangatkan cache dan merusak assert miss.
-  assert_cache_fill "/sitemap.xml" "cache sitemap index tidak berfungsi"
   SITEMAP_STATUS="$(get_status "/sitemap.xml")"
   if [ "$SITEMAP_STATUS" != "200" ]; then
     fail "/sitemap.xml: status $SITEMAP_STATUS, diharapkan 200"

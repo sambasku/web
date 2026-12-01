@@ -5,16 +5,19 @@ import { useTranslation } from 'react-i18next';
 import {
   isInAppBrowserUserAgent,
   sambaskuAppDeepLink,
+  sambaskuAppPathForPublicEntity,
   shouldShowOpenInAppBar,
+  type PublicWebDeepEntity,
 } from '@/presentation/utils/open-in-app';
 
 type OpenInAppBarProps = {
-  /** Path di app, contoh `/words/Abad` */
-  appPath: string;
+  entity: PublicWebDeepEntity;
+  slug: string;
 };
 
-export function OpenInAppBar({ appPath }: OpenInAppBarProps) {
+export function OpenInAppBar({ entity, slug }: OpenInAppBarProps) {
   const { t } = useTranslation();
+  const appPath = sambaskuAppPathForPublicEntity(entity, slug);
   const deepLink = sambaskuAppDeepLink(appPath);
 
   const visible = useMemo(() => {

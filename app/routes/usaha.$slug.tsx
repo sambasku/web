@@ -48,6 +48,7 @@ import {
 } from '@/presentation/components/image-lightbox';
 import { AppDownloadBadges } from '@/presentation/components/layout/app-download-badges';
 import { displayImageUrl } from '@/presentation/utils/display-image-url';
+import { OpenInAppBar } from '@/presentation/components/open-in-app-bar';
 import { UsahaStatusBadge } from '@/presentation/usaha/usaha-card';
 
 export function meta({ params, loaderData }: Route.MetaArgs) {
@@ -189,6 +190,7 @@ export default function UsahaDetailPage() {
       ) : null}
 
       <Stack gap={0} px="md">
+        <OpenInAppBar entity="usaha" slug={usaha.slug} />
         <Group gap={6} wrap="wrap" pt={12}>
           <Anchor component={Link} to={lp('/')} size="xs" c="dimmed">
             {t('word_homeCrumb')}

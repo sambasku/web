@@ -4,6 +4,7 @@ import {
   isInAppBrowserUserAgent,
   isMobileUserAgent,
   sambaskuAppDeepLink,
+  sambaskuAppPathForPublicEntity,
   shouldShowOpenInAppBar,
 } from './open-in-app.ts';
 
@@ -11,6 +12,18 @@ describe('open-in-app', () => {
   it('sambaskuAppDeepLink menambahkan host app', () => {
     assert.equal(sambaskuAppDeepLink('/words/Abad'), 'sambasku://app/words/Abad');
     assert.equal(sambaskuAppDeepLink('words/Abad'), 'sambasku://app/words/Abad');
+  });
+
+  it('sambaskuAppPathForPublicEntity selaras mobile', () => {
+    assert.equal(
+      sambaskuAppPathForPublicEntity('wisata', 'air'),
+      '/explore/place/air?entry=link',
+    );
+    assert.equal(
+      sambaskuAppPathForPublicEntity('kuliner', 'sate'),
+      '/explore/cuisine/sate',
+    );
+    assert.equal(sambaskuAppPathForPublicEntity('usaha', 'toko'), '/usaha/toko');
   });
 
   it('deteksi mobile dan WhatsApp', () => {
