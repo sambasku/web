@@ -23,6 +23,7 @@ import { useLocalePath } from '@/application/i18n/use-locale';
 
 import { env } from '@/infrastructure/config/env';
 import { displayImageUrl } from '@/presentation/utils/display-image-url';
+import { OpenInAppBar } from '@/presentation/components/open-in-app-bar';
 import { VerifierMark } from '@/presentation/components/verifier-mark';
 
 export function meta({ loaderData, params }: Route.MetaArgs) {
@@ -61,7 +62,6 @@ export default function PublicProfilePage() {
   const lp = useLocalePath();
 
   const { profile, username } = useLoaderData<typeof loader>();
-  const deepLink = `sambasku://app/users/${encodeURIComponent(username)}`;
   const httpsLink = `${env.appUrl}${lp(`/users/${encodeURIComponent(username)}`)}`;
 
   if (!profile) {
@@ -135,15 +135,12 @@ export default function PublicProfilePage() {
           </Group>
         </Card>
 
-        <Stack gap="xs">
-          <Text size="sm" c="dimmed">
-            Buka profil ini di aplikasi SambasKu buat fitur lengkapnya.
-          </Text>
-          <Anchor href={deepLink}>Buka di aplikasi</Anchor>
-          <Text size="xs" c="dimmed">
-            Atau salin tautannya: {httpsLink}
-          </Text>
-        </Stack>
+        <OpenInAppBar
+          appPath={`/users/${encodeURIComponent(username)}`}
+        />
+        <Text size="xs" c="dimmed">
+          Tautan web: {httpsLink}
+        </Text>
 
         <Anchor component={Link} to={lp('/')}>
           Kembali ke beranda
