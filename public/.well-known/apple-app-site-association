@@ -7,6 +7,7 @@
         "paths": [
           "/words/*",
           "/id/words/*",
+          "/id-SBS/words/*",
           "/reset-password",
           "/reset-password/*",
           "/hapus-akun",

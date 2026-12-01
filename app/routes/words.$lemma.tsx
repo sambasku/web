@@ -37,6 +37,7 @@ import { pickSafePrimaryImageUrl } from '@/domain/image-content-warnings';
 import { WordTypeBadge } from '@/presentation/components/word/word-type-badge';
 import { UsageLabelsBadges } from '@/presentation/components/word/usage-labels-badges';
 import { WordImagesGallery } from '@/presentation/components/word/word-images-gallery';
+import { OpenInAppBar } from '@/presentation/components/open-in-app-bar';
 import { WordOgCard } from '@/presentation/components/word/word-og-card';
 import { SearchBar } from '@/presentation/components/word/search-bar';
 import { VerifierMark } from '@/presentation/components/verifier-mark';
@@ -239,6 +240,10 @@ export default function WordDetailPage() {
 
         {/* Entry point pencarian: user bisa pindah kata tanpa balik ke home/daftar. */}
         <SearchBar />
+
+        <OpenInAppBar
+          appPath={`/words/${encodeURIComponent(word.lemma)}`}
+        />
 
         {/* Main Word Header */}
         <Stack gap="sm">
