@@ -121,6 +121,7 @@ export default [
     route("ensiklopedia/usulan", "routes/encyclopedia.usulan.tsx"),
     route("ensiklopedia/:slug", "routes/encyclopedia.$slug.tsx"),
     route("eksplorasi", "routes/eksplorasi.tsx"),
+    route("bejelujur/public/:slug", "routes/bejelujur.public.$slug.tsx"),
     route("users/:username", "routes/users.$username.tsx"),
   ]),
 ] satisfies RouteConfig;
