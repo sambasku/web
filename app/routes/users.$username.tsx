@@ -1,4 +1,9 @@
+import { useEffect } from 'react';
 import { Link, useLoaderData } from 'react-router';
+import {
+  AnalyticsEvents,
+  trackEvent,
+} from '@/infrastructure/analytics/analytics';
 import {
   Anchor,
   Avatar,
@@ -63,6 +68,10 @@ export default function PublicProfilePage() {
 
   const { profile, username } = useLoaderData<typeof loader>();
   const httpsLink = `${env.appUrl}${lp(`/users/${encodeURIComponent(username)}`)}`;
+
+  useEffect(() => {
+    trackEvent(AnalyticsEvents.userProfileOpen, { username });
+  }, [username]);
 
   if (!profile) {
     return (

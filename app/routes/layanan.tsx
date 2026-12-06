@@ -8,6 +8,10 @@ import { DEFAULT_LOCALE, isAppLocale, localePath } from '@/application/i18n/loca
 import { getFixedT } from '@/application/i18n/i18n-instance';
 import { useLocalePath } from '@/application/i18n/use-locale';
 import { fetchKecamatan, fetchLayanan, fetchLayananCategories, type Layanan } from '@/domain/layanan';
+import {
+  AnalyticsEvents,
+  trackEvent,
+} from '@/infrastructure/analytics/analytics';
 
 const REGION_KEY = 'layanan_region_id';
 
@@ -95,6 +99,10 @@ export default function LayananListPage() {
   const lp = useLocalePath();
   const [, setParams] = useSearchParams();
   const [remembered, setRemembered] = useState<string | null>(region);
+
+  useEffect(() => {
+    trackEvent(AnalyticsEvents.layananListOpen);
+  }, []);
 
   useEffect(() => {
     if (region) {

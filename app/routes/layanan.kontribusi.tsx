@@ -9,6 +9,10 @@ import { getFixedT } from '@/application/i18n/i18n-instance';
 import { fetchKecamatan, fetchLayananBySlug, fetchLayananCategories, submitLayanan } from '@/domain/layanan';
 import { readAccessToken } from '@/infrastructure/auth/access-token';
 import { AppError } from '@/infrastructure/api/api-client';
+import {
+  AnalyticsEvents,
+  trackEvent,
+} from '@/infrastructure/analytics/analytics';
 
 type PhoneDraft = { phone: string; note: string; whatsapp: string };
 
@@ -62,6 +66,7 @@ export default function LayananKontribusiPage() {
 
   useEffect(() => {
     setAuthed(!!readAccessToken());
+    trackEvent(AnalyticsEvents.layananContributeOpen);
   }, []);
 
   async function onSubmit() {
@@ -89,6 +94,9 @@ export default function LayananKontribusiPage() {
         logo_url: logoUrl.trim() || null,
         region_id: regionId,
         note: note.trim() || null,
+      });
+      trackEvent(AnalyticsEvents.layananContributeSubmit, {
+        mode: current ? 'edit' : 'new',
       });
       setSent(true);
     } catch (err) {

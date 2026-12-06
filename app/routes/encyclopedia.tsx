@@ -39,6 +39,11 @@ import {
 import { getFixedT } from "../application/i18n/i18n-instance";
 import { useLocalePath } from "../application/i18n/use-locale";
 import { displayImageUrl } from "../presentation/utils/display-image-url";
+import {
+  AnalyticsEvents,
+  trackEvent,
+} from "@/infrastructure/analytics/analytics";
+import { useEffect } from "react";
 
 const THUMB = 96;
 
@@ -106,6 +111,10 @@ export default function EncyclopediaListPage() {
   const isLoading =
     navigation.state === "loading" &&
     stripLocalePrefix(navigation.location.pathname).path === "/ensiklopedia";
+
+  useEffect(() => {
+    trackEvent(AnalyticsEvents.encyclopediaListOpen);
+  }, []);
 
   const handleFilter = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

@@ -39,6 +39,10 @@ import {
 import { getFixedT } from "../application/i18n/i18n-instance";
 import { useLocalePath } from "../application/i18n/use-locale";
 import { displayImageUrl } from "../presentation/utils/display-image-url";
+import {
+  AnalyticsEvents,
+  trackEvent,
+} from "@/infrastructure/analytics/analytics";
 
 export function meta({ params, loaderData }: Route.MetaArgs) {
   const locale = isAppLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
@@ -95,6 +99,7 @@ export default function EncyclopediaDetailPage() {
   const lp = useLocalePath();
 
   useEffect(() => {
+    trackEvent(AnalyticsEvents.encyclopediaOpen, { slug: article.slug });
     recordSlugViewOnce(SLUG_VIEW_PREFIX.article, article.slug, sendArticleView);
   }, [article.slug]);
 

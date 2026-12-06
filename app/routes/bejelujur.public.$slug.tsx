@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Container, Stack, Text, Title, List } from '@mantine/core';
 import type { Route } from './+types/bejelujur.public.$slug';
 import { buildMetaTags } from '@/application/utils/seo';
@@ -7,6 +8,10 @@ import {
   localePath,
 } from '@/application/i18n/locales';
 import { fetchBejelujorPublic, personLabel } from '@/domain/bejelujor-public';
+import {
+  AnalyticsEvents,
+  trackEvent,
+} from '@/infrastructure/analytics/analytics';
 
 export function meta({ params, loaderData }: Route.MetaArgs) {
   const locale = isAppLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
@@ -28,7 +33,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   try {
     const snapshot = await fetchBejelujorPublic(slug, request.signal);
     if (!snapshot) throw new Response('Tautan publik tidak ditemukan', { status: 404 });
-    return { snapshot };
+    return { snapshot, slug };
   } catch (error) {
     if (error instanceof Response) throw error;
     throw new Response('Gagal memuat silsilah publik', { status: 503 });
@@ -36,8 +41,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 }
 
 export default function BejelujurPublicPage({ loaderData }: Route.ComponentProps) {
-  const { snapshot } = loaderData;
+  const { snapshot, slug } = loaderData;
   const livingHidden = !snapshot.include_living;
+
+  useEffect(() => {
+    trackEvent(AnalyticsEvents.bejelujorPublicOpen, { slug });
+  }, [slug]);
 
   return (
     <Container size="sm" py={44}>

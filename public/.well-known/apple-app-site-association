@@ -27,6 +27,7 @@
           "/acara/*",
           "/id/acara/*",
           "/id-SBS/acara/*",
+          "/bejelujur/invite/*",
           "/oauth/github",
           "/oauth/github/*"
         ]

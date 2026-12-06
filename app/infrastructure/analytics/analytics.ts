@@ -46,6 +46,20 @@ export const AnalyticsEvents = {
   wisataContributeSubmit: 'wisata_contribute_submit',
   usahaContributeSubmit: 'usaha_contribute_submit',
   acaraContributeSubmit: 'acara_contribute_submit',
+
+  /** Ensiklopedia / layanan / profil / silsilah publik (web). */
+  encyclopediaOpen: 'encyclopedia_open',
+  encyclopediaListOpen: 'encyclopedia_list_open',
+  encyclopediaContributeOpen: 'encyclopedia_contribute_open',
+  encyclopediaContributeSubmit: 'encyclopedia_contribute_submit',
+  layananOpen: 'layanan_open',
+  layananListOpen: 'layanan_list_open',
+  layananContributeOpen: 'layanan_contribute_open',
+  layananContributeSubmit: 'layanan_contribute_submit',
+  userProfileOpen: 'user_profile_open',
+  bejelujorPublicOpen: 'bejelujor_public_open',
+  /** Landing undangan silsilah (deeplink share). */
+  bejelujorInviteOpen: 'bejelujor_invite_open',
 } as const;
 
 export type AnalyticsEventName =

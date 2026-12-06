@@ -13,6 +13,10 @@ import {
   SLUG_VIEW_PREFIX,
 } from '@/domain/slug-view-beacon';
 import { withSambaskuUtm } from '@/presentation/utils/external-link';
+import {
+  AnalyticsEvents,
+  trackEvent,
+} from '@/infrastructure/analytics/analytics';
 
 export function meta({ params, loaderData }: Route.MetaArgs) {
   const locale = isAppLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
@@ -45,6 +49,7 @@ export default function LayananDetailPage() {
   const lp = useLocalePath();
 
   useEffect(() => {
+    trackEvent(AnalyticsEvents.layananOpen, { slug: item.slug });
     recordSlugViewOnce(SLUG_VIEW_PREFIX.layanan, item.slug, sendLayananView);
   }, [item.slug]);
 

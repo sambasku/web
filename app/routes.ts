@@ -17,6 +17,8 @@ export default [
   route("rss.xml", "routes/rss[.]xml.ts"),
   route("llms-full.txt", "routes/llms-full[.]txt.ts"),
   route("reset-password", "routes/reset-password.tsx"),
+  // Undangan silsilah (API emit tanpa locale) - Universal Link / Open in App.
+  route("bejelujur/invite/:token", "routes/bejelujur.invite.$token.tsx"),
   // Callback OAuth GitHub (AppAuth HTTPS) - tanpa locale, sama deeplink.
   route("oauth/github", "routes/oauth.github.tsx"),
 
