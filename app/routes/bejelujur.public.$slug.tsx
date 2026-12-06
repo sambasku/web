@@ -6,11 +6,7 @@ import {
   isAppLocale,
   localePath,
 } from '@/application/i18n/locales';
-import {
-  fetchBejelujorPublic,
-  personLabel,
-  type BejelujorPublicSnapshot,
-} from '@/domain/bejelujor-public';
+import { fetchBejelujorPublic, personLabel } from '@/domain/bejelujor-public';
 
 export function meta({ params, data }: Route.MetaArgs) {
   const locale = isAppLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
@@ -29,14 +25,14 @@ export function meta({ params, data }: Route.MetaArgs) {
 export async function loader({ params, request }: Route.LoaderArgs) {
   const slug = params.slug?.trim() ?? '';
   if (!slug) throw new Response('Tautan tidak valid', { status: 400 });
-  let snapshot: BejelujorPublicSnapshot | null = null;
   try {
-    snapshot = await fetchBejelujorPublic(slug, request.signal);
-  } catch {
+    const snapshot = await fetchBejelujorPublic(slug, request.signal);
+    if (!snapshot) throw new Response('Tautan publik tidak ditemukan', { status: 404 });
+    return { snapshot };
+  } catch (error) {
+    if (error instanceof Response) throw error;
     throw new Response('Gagal memuat silsilah publik', { status: 503 });
   }
-  if (!snapshot) throw new Response('Tautan publik tidak ditemukan', { status: 404 });
-  return { snapshot };
 }
 
 export default function BejelujurPublicPage({ loaderData }: Route.ComponentProps) {
