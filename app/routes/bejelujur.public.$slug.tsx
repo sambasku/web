@@ -8,10 +8,10 @@ import {
 } from '@/application/i18n/locales';
 import { fetchBejelujorPublic, personLabel } from '@/domain/bejelujor-public';
 
-export function meta({ params, data }: Route.MetaArgs) {
+export function meta({ params, loaderData }: Route.MetaArgs) {
   const locale = isAppLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
-  const title = data?.snapshot?.title
-    ? `Silsilah ${data.snapshot.title} - SambasKu`
+  const title = loaderData?.snapshot?.title
+    ? `Silsilah ${loaderData.snapshot.title} - SambasKu`
     : 'Silsilah publik - SambasKu';
   return buildMetaTags({
     title,
