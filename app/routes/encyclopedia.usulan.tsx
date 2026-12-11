@@ -1,5 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigation } from "react-router";
+import {
+  AnalyticsEvents,
+  trackEvent,
+} from "@/infrastructure/analytics/analytics";
 import {
   Anchor,
   Button,
@@ -42,6 +46,10 @@ export default function EncyclopediaUsulanPage() {
   const navigation = useNavigation();
   const [success, setSuccess] = useState(false);
 
+  useEffect(() => {
+    trackEvent(AnalyticsEvents.encyclopediaContributeOpen);
+  }, []);
+
   const isSubmitting = navigation.state === "submitting";
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -76,6 +84,9 @@ export default function EncyclopediaUsulanPage() {
 
     try {
       await submitEncyclopediaContribution(payload);
+      trackEvent(AnalyticsEvents.encyclopediaContributeSubmit, {
+        kind: payload.kind,
+      });
       setSuccess(true);
     } catch (err) {
       alert(err instanceof Error ? err.message : "Gagal mengirim usulan");
