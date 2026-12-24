@@ -135,6 +135,7 @@ export default function App() {
   return (
     <>
       <GoogleAnalytics />
+      <SplashScreen />
       <Outlet />
     </>
   );
