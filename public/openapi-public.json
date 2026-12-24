@@ -386,6 +386,20 @@
           {
             "schema": {
               "type": "string",
+              "enum": [
+                "contains",
+                "tokens_any"
+              ],
+              "default": "contains"
+            },
+            "required": false,
+            "name": "q_match",
+            "in": "query",
+            "description": "contains = substring utuh q. tokens_any = OR per kata (legacy)."
+          },
+          {
+            "schema": {
+              "type": "string",
               "minLength": 26,
               "maxLength": 26
             },
