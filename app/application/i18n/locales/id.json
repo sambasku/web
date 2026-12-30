@@ -8,7 +8,7 @@
   "common_close": "Tutup",
   "common_backHome": "Kembali ke Beranda",
   "common_verified": "Terverifikasi",
-  "common_pendingReview": "Menunggu pengecekan",
+  "common_pendingReview": "Menunggu persetujuan",
   "word_lemmaTrustPartial": "Sebagian dicek",
   "common_getOnGooglePlay": "Dapatkan di Google Play",
   "common_getAppAria": "Dapatkan aplikasi SambasKu di Google Play",
@@ -62,7 +62,7 @@
   "home_title": "Kamus Bahasa Sambas Online",
   "home_subtitle": "Bukan sekadar kamus. Dari arti kata, pelafalan, pantun, sampai cerita sejarah dan usaha warga Sambas - semuanya ada di sini. Terbuka buat penutur, pelajar, dan siapa aja yang mau ikut jaga bahasa dan budaya Sambas tetap hidup.",
   "home_aboutHeading": "Apa itu Kamus Sambas?",
-  "home_aboutBody": "Kamus digital terbuka Melayu Sambas ke Indonesia. Entri terverifikasi memuat makna, terjemahan, dan bila ada contoh serta lafal. Ada di situs dan aplikasi SambasKu; kata baru dicek dulu sebelum tayang.",
+  "home_aboutBody": "Kamus digital terbuka Melayu Sambas ke Indonesia. Entri terverifikasi memuat makna, terjemahan, dan bila ada contoh serta lafal. Ada di situs dan aplikasi SambasKu; usulan kata baru tayang setelah disetujui.",
   "home_examplesMore": "Lihat daftar A-Z",
   "home_aboutFaqLink": "Baca FAQ tentang Kamus Sambas",
   "home_wotdHeading": "Sorotan Hari Ini",
@@ -103,8 +103,8 @@
   "search_emptyBody": "Ketik kata bahasa Sambas, atau terjemahannya dari bahasa Indonesia.",
   "search_foundPrefix": "Menemukan hasil untuk",
   "search_missTitle": "Kata \"{{q}}\" belum ditemukan",
-  "search_missBody": "Kata ini belum ada di kamus. Permintaan pencarianmu sudah kami catat, nanti tim verifikator meninjaunya.",
-  "search_missCta": "Ajukan Kata Ini ke Kamus",
+  "search_missBody": "Kata ini belum ada di kamus. Kamu bisa usulkan kata ini.",
+  "search_missCta": "Usulkan Kata Ini ke Kamus",
   "word_homeCrumb": "Kamus Sambas",
   "word_wordsCrumb": "Daftar Kata A-Z",
   "word_backToList": "Kembali ke daftar",
@@ -143,8 +143,8 @@
   "word_ogCardHeading": "Kartu kata",
   "word_ogCardAlt": "Kartu arti {{lemma}} bahasa Sambas",
   "word_imageAlt": "Ilustrasi kata {{lemma}}",
-  "word_imagePending": "Menunggu tinjauan",
-  "word_imagePendingAria": "Foto menunggu tinjauan",
+  "word_imagePending": "Menunggu persetujuan",
+  "word_imagePendingAria": "Foto menunggu persetujuan",
   "word_imageViolenceLabel": "Foto berisi kekerasan",
   "word_imageViolenceCta": "Lihat foto",
   "word_imageViolenceAria": "Foto disembunyikan karena berisi kekerasan. Ketuk untuk melihat.",
@@ -183,19 +183,19 @@
     },
     {
       "question": "Bagaimana cara daftarkan kata baru di situs web?",
-      "answer": "Lewat halaman Kontribusi (“Aku ingin daftarkan kata baru”). Dikirim sebagai tamu, jadi katanya belum langsung tayang. Tim cek dulu, baru tampil di daftar kata. Terima kasih sudah menjaga bahasa Sambas tetap hidup."
+      "answer": "Lewat halaman Kontribusi (“Aku ingin daftarkan kata baru”). Dikirim sebagai tamu, jadi usulannya belum langsung tayang. Usulan tayang setelah disetujui. Terima kasih sudah menjaga bahasa Sambas tetap hidup."
     },
     {
       "question": "Bagaimana kontribusi di aplikasi mobile?",
-      "answer": "Warga mengusulkan kata baru atau perbaikan. Usulan masuk antrean verifikator dulu; yang sudah disetujui baru tayang di kamus publik. Status usulanmu sendiri terlihat di Usulan saya. Kontributor bisa mengajukan diri jadi verifikator."
+      "answer": "Warga mengusulkan kata baru atau perbaikan. Usulan tayang setelah disetujui. Status usulanmu sendiri terlihat di Usulan saya. Kontributor bisa mendaftar jadi verifikator."
     },
     {
-      "question": "Apa arti badge Terverifikasi dan Menunggu pengecekan?",
-      "answer": "Chip Terverifikasi artinya entri sudah dicek dan boleh tayang di kamus publik. Kata yang belum diverifikasi tidak muncul di search, daftar A-Z, atau detail publik - hanya di Usulan saya milik pengusul dan antrean verifikator."
+      "question": "Apa arti badge Terverifikasi dan Menunggu persetujuan?",
+      "answer": "Chip Terverifikasi artinya entri sudah disetujui dan tayang di kamus publik. Kata yang belum disetujui tidak muncul di search, daftar A-Z, atau detail publik. Hanya di Usulan saya milik pengusul."
     },
     {
       "question": "Siapa yang merawat kamus ini?",
-      "answer": "Bersama warga Sambas. Kamus ini dirawat orang-orang yang mengusulkan kata, memeriksa entri, dan merekam pelafalan. Pengusul mengirim kata baru atau perbaikan. Verifikator memeriksa usulan sebelum masuk kamus. Kontributor pelafalan merekam cara mengucapkan kata agar bisa didengar."
+      "answer": "Bersama warga Sambas. Kamus ini dirawat orang-orang yang mengusulkan kata, memberi persetujuan, dan merekam pelafalan. Pengusul mengirim kata baru atau perbaikan. Usulan tayang setelah disetujui. Kontributor pelafalan merekam cara mengucapkan kata agar bisa didengar."
     },
     {
       "question": "Apakah akses pencarian berbayar? Di mana kode sumbernya?",
@@ -211,7 +211,7 @@
     }
   ],
   "seo_homeTitle": "Kamus Sambas - arti kata Melayu Sambas",
-  "seo_homeDescription": "Kamus Sambas digital terbuka: cari arti kata Melayu Sambas, terjemahan Indonesia, contoh kalimat, dan lafal. Jelajahi A-Z atau ajukan kata baru.",
+  "seo_homeDescription": "Kamus Sambas digital terbuka: cari arti kata Melayu Sambas, terjemahan Indonesia, contoh kalimat, dan lafal. Jelajahi A-Z atau usulkan kata baru.",
   "seo_faqTitle": "FAQ - Tentang SambasKu",
   "seo_faqDescription": "Apa itu SambasKu dan Kamus Sambas, mengapa dibuat untuk pelestarian bahasa Melayu Sambas, cara kontribusi, status Terverifikasi, dan aplikasi Android.",
   "seo_apiPublikTitle": "API publik Kamus Sambas",
@@ -286,7 +286,7 @@
   "errors_errorStatus": "Error {{status}}",
   "word_shareCopied": "Tautan Disalin",
   "word_leadSentence": "Arti kata {{lemma}} dalam bahasa Sambas (Melayu Sambas).",
-  "word_unverifiedNotice": "Kata ini belum dicek tim SambasKu, jadi arti atau terjemahannya bisa saja kurang pas.",
+  "word_unverifiedNotice": "Kata ini belum disetujui, jadi arti atau terjemahannya bisa saja kurang pas.",
   "word_pronunciationLabel": "Lafal:",
   "word_notesLabel": "Catatan etimologi/konteks:",
   "word_meaningsHeading": "Makna & Definisi ({{count}})",
@@ -366,9 +366,9 @@
   "event_detailLink": "Lihat detail acara",
   "event_contributeCta": "Usulkan acara",
   "event_contributeTitle": "Usulkan acara",
-  "event_contributeIntro": "Tidak perlu masuk. Usulan dicatat sebagai kontribusi anonim dan menunggu tinjauan tim.",
+  "event_contributeIntro": "Tidak perlu masuk. Usulan dicatat sebagai kontribusi anonim. Usulan akan tayang setelah disetujui.",
   "event_contributeSuccessTitle": "Usulan terkirim",
-  "event_contributeSuccessBody": "Kami tinjau dulu sebelum acara ini tampil di daftar acara.",
+  "event_contributeSuccessBody": "Usulanmu akan tayang setelah disetujui.",
   "event_contributeFieldName": "Nama acara",
   "event_contributeFieldDescription": "Ceritakan singkat acaranya.",
   "event_contributeFieldCategory": "Kategori",
@@ -425,9 +425,9 @@
   "usaha_backLink": "Kembali ke daftar usaha",
   "usaha_contributeCta": "Usulkan usaha",
   "usaha_contributeTitle": "Usulkan usaha",
-  "usaha_contributeIntro": "Tidak perlu masuk. Cukup nama dan kecamatan, sisanya boleh menyusul - tim kami lengkapi.",
+  "usaha_contributeIntro": "Tidak perlu masuk. Cukup nama dan kecamatan, sisanya boleh menyusul.",
   "usaha_contributeSuccessTitle": "Usulan terkirim",
-  "usaha_contributeSuccessBody": "Kami tinjau dulu sebelum usaha ini tampil di direktori.",
+  "usaha_contributeSuccessBody": "Usulanmu akan tayang setelah disetujui.",
   "usaha_contributeFieldName": "Nama usaha",
   "usaha_contributeFieldDescription": "Apa yang dijual atau jasa yang ditawarkan (opsional).",
   "usaha_contributeFieldCategory": "Kategori",
@@ -499,7 +499,7 @@
   "encyclopedia_suggestEdit": "Usulkan perbaikan artikel",
   "encyclopedia_contributeTitle": "Usulkan Artikel Ensiklopedia",
   "encyclopedia_contributeEditTitle": "Usulkan Perbaikan: {{title}}",
-  "encyclopedia_contributeIntro": "Tulisanmu akan diperiksa oleh tim verifikator sebelum diterbitkan untuk umum.",
+  "encyclopedia_contributeIntro": "Lengkapi informasi. Usulan akan tayang setelah disetujui.",
   "encyclopedia_fieldTitle": "Judul Artikel",
   "encyclopedia_fieldExcerpt": "Ringkasan Singkat",
   "encyclopedia_fieldCategory": "Kategori",
@@ -508,7 +508,7 @@
   "encyclopedia_fieldChangeNote": "Catatan Perubahan (apa yang kamu ubah?)",
   "encyclopedia_fieldRequired": "Judul, ringkasan, kategori, dan isi artikel wajib diisi.",
   "encyclopedia_submitSuccessTitle": "Usulan berhasil dikirim!",
-  "encyclopedia_submitSuccessBody": "Terima kasih atas kontribusimu. Usulanmu akan segera ditinjau oleh tim verifikator.",
+  "encyclopedia_submitSuccessBody": "Terima kasih. Usulanmu akan tayang setelah disetujui.",
   "layanan_title": "Layanan Publik",
   "layanan_seoTitle": "Layanan Publik - Ambulan dan Pemadam",
   "layanan_seoDescription": "Nomor ambulans dan pemadam kebakaran per kecamatan di Kabupaten Sambas.",
@@ -534,7 +534,7 @@
   "layanan_categoryOther": "Kategori lain",
   "layanan_formInvalid": "Nama, minimal satu nomor, dan kecamatan wajib diisi",
   "layanan_submit": "Kirim usulan",
-  "layanan_sent": "Usulan terkirim. Nomor baru tayang setelah diperiksa.",
+  "layanan_sent": "Usulan terkirim. Nomor baru tayang setelah disetujui.",
   "layanan_whatsapp": "WhatsApp",
   "layanan_map": "Buka peta",
   "event_contributeFieldOptional": "Opsional",

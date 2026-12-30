@@ -42,7 +42,7 @@ export function WordAudioPlayer({
       </Text>
       {pendingReview ? (
         <Badge size="xs" color="yellow" variant="light">
-          Menunggu pengecekan
+          Menunggu persetujuan
         </Badge>
       ) : null}
       {audio.is_primary ? (

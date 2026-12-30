@@ -154,7 +154,7 @@ export default function PlaceListPage() {
             Ada tempat yang belum terdaftar?
           </Text>
           <Text size="xs" c="dimmed" mt={2}>
-            Usulkan tempat baru tanpa perlu masuk. Kami tinjau dulu sebelum tampil.
+            Usulkan tempat baru tanpa perlu masuk. Usulan akan tayang setelah disetujui.
           </Text>
         </div>
         <Button

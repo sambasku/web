@@ -8,7 +8,7 @@
   "common_close": "Tutup",
   "common_backHome": "Balik ke awal",
   "common_verified": "Terverifikasi",
-  "common_pendingReview": "Nunggu kannak cek",
+  "common_pendingReview": "Nunggu persetujuan",
   "word_lemmaTrustPartial": "Sebagian dicek",
   "common_getOnGooglePlay": "Dapatkan di Google Play",
   "common_getAppAria": "Dapatkan aplikasi SambasKu di Google Play",
@@ -64,7 +64,7 @@
   "home_title": "Kamus Sambas",
   "home_subtitle": "Carek arti kate Melayu Sambas, tejemahan Indonesia, contoh kalimatnte, dan pengucapan. Dibuka' untok penutor, pelajar, dan sape aja' yang nak melestarikan bahase daerah.",
   "home_aboutHeading": "Ape ye Kamus Sambas?",
-  "home_aboutBody": "Kamus digital publik Melayu Sambas ke Indonesia. Masukkan terverifikasi memuat makne, tejemahan, dan apebila ade contoh serta lafalnye. Disajikan lewat situs dan aplikasi SambasKu; kate baru diperikse sebelum tayang.",
+  "home_aboutBody": "Kamus digital publik Melayu Sambas ke Indonesia. Masukkan terverifikasi memuat makne, tejemahan, dan apebila ade contoh serta lafalnye. Disajikan lewat situs dan aplikasi SambasKu; usolan kate baru tayang agi disetujui.",
   "home_examplesMore": "Liat daptar A-Z",
   "home_aboutFaqLink": "Bace FAQ tentang Kamus Sambas",
   "home_wotdHeading": "Unggulan ari ittok",
@@ -105,8 +105,8 @@
   "search_emptyBody": "Direk bisse nyarek kate dalam bahase Sambas atau nyarek tejemahan dari bahase Indonesia.",
   "search_foundPrefix": "Liat hasel untok",
   "search_missTitle": "Kate \"{{q}}\" dissek",
-  "search_missBody": "Kosakate itok sian tedaftar di kamus. Kamek udah nyatat ape yang direk carek supaye bise diliatek lah tim verifikator kamek.",
-  "search_missCta": "Ajukan kate ittok ke kamus",
+  "search_missBody": "Kosakate itok sian tedaftar di kamus. Direk bise ngusolkan kate itok.",
+  "search_missCta": "Usolkan kate ittok ke kamus",
   "word_homeCrumb": "Kamus Sambas",
   "word_wordsCrumb": "Daptar Kate A-Z",
   "word_backToList": "Balik ke daptar",
@@ -144,8 +144,8 @@
   "word_ogCardHeading": "Kartu kate",
   "word_ogCardAlt": "Kartu arti {{lemma}} bahasa Sambas",
   "word_imageAlt": "Ilustrasi kate {{lemma}}",
-  "word_imagePending": "Nunggu tinjauan",
-  "word_imagePendingAria": "Poto nunggu tinjauan",
+  "word_imagePending": "Nunggu persetujuan",
+  "word_imagePendingAria": "Poto nunggu persetujuan",
   "word_imageViolenceLabel": "Poto iseknye daan simanggah",
   "word_imageViolenceCta": "Liat Poto",
   "word_imageViolenceAria": "Poto disembunyikan karne iseknye daan simanggah nak diliat. Pun nak liatnye picik ajak.",
@@ -185,19 +185,19 @@
     },
     {
       "question": "Gimane care daftarkan kate baru disitok ?",
-      "answer": "Sile paggi ke alaman Kontribusi (“Aku nak daftarkan kate baru”). Dikirim sebagai tamu. tapi kateny balom tayang. Tim ngeceknye dolok, kakye pun udah, kateny muncol di daptar. Makkaseh udah jage base Sambas tatap idup."
+      "answer": "Sile paggi ke alaman Kontribusi (“Aku nak daftarkan kate baru”). Dikirim sebagai tamu, jadi usolannye balom langsong tayang. Usolan tayang agi disetujui. Makkaseh udah jage base Sambas tatap idup."
     },
     {
       "question": "Pun direk nanyak 'Gimane care kontribusi di aplikasi hape' ?",
-      "answer": "Warge bise ngusolkan kate baru ataunak pembatolan. Usolan masuk antrean verifikator dolok; yang sudah disetujui baru muncol di kamus publik. Status usolanmu sendiri ade di Usulan saya. Kontributor bise ngajukan direk jadi verifikator."
+      "answer": "Warge bise ngusolkan kate baru ataunak pembatolan. Usolan tayang agi disetujui. Status usolanmu sendiri ade di Usulan saya. Kontributor bise daftar jadi verifikator."
     },
     {
-      "question": "Ape arti simbol Terverifikasi dangan Nunggu kannak cek ?",
-      "answer": "Chip Terverifikasi tandenye masokkan udah diperikse dan boleh muncol di kamus publik. Kate yang balom diverifikasi daan muncol di search, daftar A-Z, atau detail publik - hanya di Usulan saya milik pengusul dan antrean verifikator."
+      "question": "Ape arti simbol Terverifikasi dangan Nunggu persetujuan ?",
+      "answer": "Chip Terverifikasi tandenye masokkan udah disetujui dan muncol di kamus publik. Kate yang balom disetujui daan muncol di search, daftar A-Z, atau detail publik. Hanye di Usulan saya milik pengusul."
     },
     {
       "question": "Sape sape yang merawat kamus itok ?",
-      "answer": "Warge sambas besame. Kamus itok dirawat urang-urang yang ngusolkan kate, merikse masokan, dan merakam penyabutan katenye. Pengusol ngirim kate baru atau ndk pembetolan. Verifikator merikse usolah kate sebelum masok ke kamus. Kontributor penyabutan merakkam care ngucapkan kate biar bise didangar."
+      "answer": "Warge sambas besame. Kamus itok dirawat urang-urang yang ngusolkan kate, ngasih persetujuan, dan merakam penyabutan katenye. Pengusol ngirim kate baru atau ndk pembetolan. Usolan tayang agi disetujui. Kontributor penyabutan merakkam care ngucapkan kate biar bise didangar."
     },
     {
       "question": "Apeke akses pencarea'an bebayar ? Dimane kode sumbernye ",
@@ -213,7 +213,7 @@
     }
   ],
   "seo_homeTitle": "Kamus Sambas - arti kate Melayu Sambas",
-  "seo_homeDescription": "Kamus Sambas digital publik: carek arti kate Melayu Sambas, tejemahan Indonesia, contoh kalimat, dan sabutan. Jelajahek A-Z atau ajukan kate baru.",
+  "seo_homeDescription": "Kamus Sambas digital publik: carek arti kate Melayu Sambas, tejemahan Indonesia, contoh kalimat, dan sabutan. Jelajahek A-Z atau usolkan kate baru.",
   "seo_faqTitle": "FAQ - Tetang SambasKu",
   "seo_faqDescription": "Ape ye SambasKu dan Kamus Sambas, ngape dibuat untok pelestarian bahasa Melayu Sambas, care kontribusi, status Terverifikasi, dan aplikasi Android.",
   "seo_apiPublikTitle": "API publik Kamus Sambas",
@@ -297,7 +297,7 @@
   "ensiklopedia_bookmarkRemoved": "Artikel diapus dari simpanan",
   "ensiklopedia_usulan_pageTitle": "Usulkan Artikel Ensiklopedia",
   "ensiklopedia_usulan_heading": "Usulkan Artikel Baru",
-  "ensiklopedia_usulan_subheading": "Kontribusi direk akon ditinjau tim sebelum dipublikasikan.",
+  "ensiklopedia_usulan_subheading": "Langkapkan informasi. Usolan akan tayang agi disetujui.",
   "ensiklopedia_usulan_kindNew": "Artikel baru",
   "ensiklopedia_usulan_kindEdit": "Pembetolan artikel",
   "ensiklopedia_usulan_title": "Judul",
@@ -315,7 +315,7 @@
   "ensiklopedia_usulan_submit": "Kirim Usulan",
   "ensiklopedia_usulan_submitting": "Ngerim...",
   "ensiklopedia_usulan_successTitle": "Usulan Terkirim",
-  "ensiklopedia_usulan_successBody": "Tim kamek akon ngerimbak usulan direk. Direk akon dapat notifikasi kaddak ditinjau.",
+  "ensiklopedia_usulan_successBody": "Usolan direk akan tayang agi disetujui.",
   "ensiklopedia_usulan_error": "Gagal ngerim usulan. Cobe agek nanti.",
   "seo_ensiklopediaTitle": "Ensiklopedia Sambas - Artikel Budaya & Sejarah Melayu Sambas",
   "seo_ensiklopediaDescription": "Jelajah ensiklopedia budaya, sejarah, dan pengetahuan Melayu Sambas. Artikel langkap dangan referensi, disusun leh verifikator SambasKu.",
@@ -336,7 +336,7 @@
   "errors_errorStatus": "Eh tang daan bise... {{status}}",
   "word_shareCopied": "Dautan Udah Disalin",
   "word_leadSentence": "Arti kate {{lemma}} dalam base Sambas (Melayu Sambas).",
-  "word_unverifiedNotice": "Kate maseh sian diperiksa tim Sambasku. Artinya ato tejemahannya bisa ja kurang pas.",
+  "word_unverifiedNotice": "Kate itok sian disetujui, jadi artinya ato tejemahannya bisa ja kurang pas.",
   "word_pronunciationLabel": "Lafal:",
   "word_notesLabel": "Catatan etimologi/konteks:",
   "word_meaningsHeading": "Makne & Definisi ({{count}})",
@@ -388,7 +388,7 @@
   "encyclopedia_suggestEdit": "Usolkan pembetolan artikel",
   "encyclopedia_contributeTitle": "Usolkan Artikel Ensiklopedia",
   "encyclopedia_contributeEditTitle": "Usolkan Pembetolan: {{title}}",
-  "encyclopedia_contributeIntro": "Tolessan direk akan diperikse lah tim verifikator sebelum diterbetkan.",
+  "encyclopedia_contributeIntro": "Langkapkan informasi. Usolan akan tayang agi disetujui.",
   "encyclopedia_fieldTitle": "Judul Artikel",
   "encyclopedia_fieldExcerpt": "Ringkasan Singkat",
   "encyclopedia_fieldCategory": "Kategori",
@@ -397,7 +397,7 @@
   "encyclopedia_fieldChangeNote": "Catatan Perubahan (ape yang direk ubah?)",
   "encyclopedia_fieldRequired": "Judul, ringkasan, kategori, dangan ise artikel wajib diisi.",
   "encyclopedia_submitSuccessTitle": "Usolan udah tekirim!",
-  "encyclopedia_submitSuccessBody": "Makaseh banyak atas kontribusimu. Usolan direk akan lakak itok ditinjau tim verifikator.",
+  "encyclopedia_submitSuccessBody": "Makaseh. Usolan direk akan tayang agi disetujui.",
   "usaha_addressHeading": "Alamat",
   "usaha_addressEmpty": "Alamat balom dicantumkan.",
   "usaha_appCta": "Liat info laengnye di aplikasi SambasKu",
@@ -453,7 +453,7 @@
   "layanan_categoryOther": "Kategori lain",
   "layanan_formInvalid": "Nama, minimal satu nomor, dan kecamatan wajib diisi",
   "layanan_submit": "Kirim usulan",
-  "layanan_sent": "Usulan terkirim. Nomor baru tayang setelah diperiksa.",
+  "layanan_sent": "Usulan terkirim. Nomor baru tayang setelah disetujui.",
   "layanan_whatsapp": "WhatsApp",
   "layanan_map": "Buka peta",
   "event_contributeRequired": "Nama, kategori, dan tanggal mulai wajib diisi.",

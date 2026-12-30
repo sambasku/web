@@ -49,7 +49,7 @@ export function meta({ params }: Route.MetaArgs) {
   return buildMetaTags({
     title: 'Kontribusi Massal',
     description:
-      'Kirim banyak kata Sambas sekaligus. Langsung tayang; tim bisa menarik batch bila perlu.',
+      'Kirim banyak kata Sambas sekaligus. Batch langsung tayang.',
     path: localePath(locale, '/kontribusi/massal'),
     locale,
     noindexAlways: true,
@@ -183,8 +183,7 @@ export default function KontribusiMassalPage() {
           <Title order={1}>Kontribusi Massal</Title>
           <Text c="dimmed" mt="xs">
             Isi banyak pasangan kata Sambas dan padanan Indonesia sekaligus.
-            Langsung tayang; kalau ada masalah, tim bisa menarik seluruh
-            batchnya.
+            Batch langsung tayang.
           </Text>
         </div>
 

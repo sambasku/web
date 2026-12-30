@@ -67,7 +67,7 @@ export function meta({ params }: Route.MetaArgs) {
   return buildMetaTags({
     title: 'Kontribusi Kata',
     description:
-      'Ikut menjaga bahasa Sambas tetap hidup: kirim kata, makna, terjemahan, atau contoh baru buat tim kamus cek.',
+      'Ikut menjaga bahasa Sambas tetap hidup: usulkan kata, makna, terjemahan, atau contoh baru. Usulan tayang setelah disetujui.',
     path: localePath(locale, '/kontribusi'),
     locale,
     // Halaman form = thin content, jangan diperebutkan di search engine.
@@ -788,9 +788,9 @@ export default function KontribusiPage() {
           Kontribusi Kata
         </Title>
         <Text c="dimmed" ta="center">
-          Dikirim sebagai tamu, jadi katanya belum langsung tayang. Tim cek
-          dulu sebelum tampil. Terima kasih sudah menjaga bahasa Sambas
-          tetap hidup.
+          Dikirim sebagai tamu, jadi usulannya belum langsung tayang.
+          Usulan akan tayang setelah disetujui. Terima kasih sudah menjaga
+          bahasa Sambas tetap hidup.
         </Text>
 
         <Modal
@@ -875,8 +875,8 @@ export default function KontribusiPage() {
                   &quot;{success}&quot; dikirim sebagai tamu
                 </Text>
                 <Text size="sm" c="dimmed" lh={1.55}>
-                  Katanya belum langsung tayang. Tim cek dulu, lalu
-                  menampilkannya di{' '}
+                  Usulannya belum langsung tayang. Setelah disetujui, kata
+                  muncul di{' '}
                   <Anchor component={Link} to={lp('/words')} size="sm">
                     daftar kata
                   </Anchor>
@@ -956,8 +956,8 @@ export default function KontribusiPage() {
                   >
                     Lihat halaman &quot;{exact.lemma}&quot;
                   </Anchor>
-                  . Kamu tetap bisa mengajukan <b>makna baru</b> untuk kata ini
-                  - verifikator akan menggabungkannya, bukan menolak.
+                  . Kamu tetap bisa mengusulkan <b>makna baru</b> untuk kata ini.
+                  Kalau disetujui, makna itu digabung ke halaman kata.
                 </Alert>
               )}
 

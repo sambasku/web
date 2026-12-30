@@ -278,7 +278,7 @@ export function ContributeForm({
           <Text size="sm" c="dimmed">
             {mode === 'photo'
               ? 'Foto ke tempat yang sudah terbit langsung tampil, dengan kredit anonim.'
-              : 'Tidak perlu masuk. Usulan ini dicatat sebagai kontribusi anonim dan menunggu tinjauan.'}
+              : 'Tidak perlu masuk. Usulan ini dicatat sebagai kontribusi anonim. Usulan akan tayang setelah disetujui.'}
           </Text>
         </Stack>
 
@@ -290,7 +290,7 @@ export function ContributeForm({
             <Text size="sm" c="dimmed" mt={6}>
               {mode === 'photo'
                 ? 'Foto langsung tampil di halaman tempat.'
-                : 'Kami tinjau dulu sebelum tempat ini tampil di daftar wisata.'}
+                : 'Usulanmu akan tayang setelah disetujui.'}
             </Text>
           </Paper>
         ) : mode === 'photo' ? (
