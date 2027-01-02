@@ -140,9 +140,10 @@ export default function SearchPage() {
         <Stack align="center" gap="md">
           {/* Satu-satunya h1 halaman ini (QA UX-08); size="h2" pertahankan
               tampilan. Halaman noindex tapi struktur tetap benar. */}
-          <Title order={1} size="h2" ta="center">
-            {t('search_pageTitle')}
-          </Title>
+          <div className="section-heading section-heading-center">
+            <span className="section-mark"><Search size={22} aria-hidden /></span>
+            <Title order={1} size="h2" ta="center">{t('search_pageTitle')}</Title>
+          </div>
           <SearchBar initialQuery={q} initialDirection={searchIn} />
         </Stack>
 
@@ -167,7 +168,9 @@ export default function SearchPage() {
                   {t('search_directionLabel')}
                 </Text>
                 <Badge size="sm" variant="outline">
-                  {searchIn === 'lemma' ? t('search_directionLemma') : t('search_directionTranslation')}
+                  {t(searchIn === 'lemma' ? 'search_langSambas' : 'search_langIndonesia')}
+                  <ArrowRight size={13} aria-hidden style={{ verticalAlign: 'middle', marginInline: 4 }} />
+                  {t(searchIn === 'lemma' ? 'search_langIndonesia' : 'search_langSambas')}
                 </Badge>
               </Group>
             </Group>
