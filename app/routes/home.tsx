@@ -1,3 +1,4 @@
+import { HeroOrbit } from "../presentation/components/hero-orbit";
 import "./home.css";
 import { Link } from "react-router";
 import {
@@ -109,7 +110,7 @@ export default function Home() {
               {t("home_subtitle")}
             </Text>
 
-            <SearchBar autoFocus />
+            <SearchBar autoFocus examples />
 
             <Group gap="sm" className="sam-actions">
               <Button
@@ -133,6 +134,7 @@ export default function Home() {
           </Stack>
 
           <div className="sam-art" aria-hidden>
+            <HeroOrbit />
             <img
               src="/samku-reading.webp"
               alt=""
